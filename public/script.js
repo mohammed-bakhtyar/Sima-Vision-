@@ -2,7 +2,7 @@
 
 // ── CONFIG ───────────────────────────────────────────────────
 const REFRESH_INTERVAL = 60;
-const API_URL          = "http://localhost:3001/rate";
+const API_URL          = "/api/rate";
 // ─────────────────────────────────────────────────────────────
 
 // DOM elements
