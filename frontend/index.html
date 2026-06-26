@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SIMAVISION TECHNOLOGY -- Live USD to IQD exchange rate intelligence dashboard. Real-time dollar rate data from Sulaymaniyah, Iraq." />
+  <title>SIMAVISION TECHNOLOGY -- USD/IQD Rate Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Tech grid background -->
+  <div class="tech-grid" aria-hidden="true"></div>
+
+  <!-- Animated ambient orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Edge vignette for depth -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Staleness warning banner -->
+  <div id="stale-banner" class="stale-banner" role="alert" aria-live="polite" hidden>
+    <span>&#9888;&#65039;</span>
+    <span id="stale-message">Rate may be outdated</span>
+  </div>
+
+  <!-- Connection error banner -->
+  <div id="error-banner" class="error-banner" role="alert" aria-live="polite" hidden>
+    <span>&#128308;</span>
+    <span id="error-message">Unable to connect to server</span>
+  </div>
+
+  <div class="app">
+
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-logo">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo_transparent.png" alt="SIMAVISION TECHNOLOGY Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">SIMAVISION <span class="brand-highlight">TECHNOLOGY</span></h1>
+          <p class="brand-tagline">Financial Rate Intelligence</p>
+        </div>
+      </div>
+      <div class="brand-status">
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+        <span class="status-label" id="status-label">SYSTEM ONLINE</span>
+      </div>
+    </header>
+
+    <!-- Hero Rate Display -->
+    <section class="hero" aria-label="Current exchange rate">
+      <div class="rate-panel card-glass corner-brackets float" id="rate-panel">
+        <div class="scan-line" aria-hidden="true"></div>
+        <div class="rate-badge" id="rate-badge">LIVE</div>
+
+        <div class="rate-wrapper">
+          <div class="currency-label">USD</div>
+          <div class="rate-equals">=</div>
+          <div class="rate-container">
+            <div id="rate-display" class="rate-number" aria-live="polite">--</div>
+            <div class="currency-iqd">IQD</div>
+          </div>
+        </div>
+
+        <p class="rate-subtitle">
+          1 USD = <span id="subtitle-rate">--</span> IQD | Sulaymaniyah Market
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Converter + Info Cards side by side -->
+    <div class="bottom-row">
+
+      <!-- Currency Converter -->
+      <section class="converter card-glass" aria-label="Currency converter">
+        <div class="float">
+          <div class="conv-header">
+            <h2 class="conv-title">Currency Converter</h2>
+            <div class="conv-divider"></div>
+          </div>
+
+          <div class="converter-row">
+            <!-- USD input -->
+            <div class="conv-field">
+              <label for="usd-input" class="conv-label">US Dollar (USD)</label>
+              <div class="conv-input-wrap">
+                <span class="conv-symbol">$</span>
+                <input
+                  type="number"
+                  id="usd-input"
+                  class="conv-input"
+                  placeholder="Enter amount..."
+                  min="0"
+                  step="any"
+                />
+              </div>
+            </div>
+
+            <!-- Arrow -->
+            <div class="conv-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19M19 12L14 7M19 12L14 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- IQD output -->
+            <div class="conv-field">
+              <label for="iqd-output" class="conv-label">Iraqi Dinar (IQD)</label>
+              <div class="conv-input-wrap">
+                <input
+                  type="text"
+                  id="iqd-output"
+                  class="conv-input conv-output"
+                  placeholder="--"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+
+          <p class="conv-hint" id="conv-hint">Waiting for live rate data...</p>
+        </div>
+      </section>
+
+      <!-- Info Cards -->
+      <div class="info-cards">
+        <div class="card float" id="card-updated" data-tilt>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="card-label">Last Updated</div>
+            <div class="card-value" id="last-updated">--</div>
+            <div class="card-sub" id="last-updated-abs">--</div>
+          </div>
+        </div>
+
+        <div class="card card-center float" id="card-timer" data-tilt>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="timer-wrap">
+            <svg class="timer-svg" viewBox="0 0 44 44" aria-hidden="true">
+              <circle class="timer-track" cx="22" cy="22" r="18"/>
+              <circle class="timer-progress" id="timer-ring" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="0"/>
+            </svg>
+            <span class="timer-seconds" id="timer-seconds">60</span>
+          </div>
+          <div class="card-content">
+            <div class="card-label">Next Refresh</div>
+            <div class="card-value">seconds</div>
+          </div>
+        </div>
+
+        <div class="card float" id="card-source" data-tilt>
+          <div class="card-glare" aria-hidden="true"></div>
+          <div class="card-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="card-label">Data Source</div>
+            <div class="card-value">Telegram</div>
+            <div class="card-sub">Local Market</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Refresh button -->
+    <button id="refresh-btn" class="refresh-btn" aria-label="Refresh rate now">
+      <span class="refresh-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M23 4V10H17M1 20V14H7M20.49 9A9.997 9.997 0 0012 2C6.48 2 2 6.48 2 12c0 .94.17 1.86.49 2.72M3.51 15A9.997 9.997 0 0012 22c5.52 0 10-4.48 10-10 0-.94-.17-1.86-.49-2.72" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      Refresh Data
+    </button>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="footer-name">SIMAVISION TECHNOLOGY</span>
+      <span class="footer-sep">|</span>
+      <span>USD/IQD Rate Intelligence</span>
+    </div>
+    <p class="footer-disclaimer">Data sourced from local Telegram market channels. For informational purposes only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
